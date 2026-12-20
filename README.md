@@ -57,7 +57,13 @@ The probe's layer was chosen with 88.4% cross-validated accuracy on training top
 2. Compute a paired bootstrap for the probe-versus-self-report difference.
 3. Test on model-generated answers, not only on curated statements.
 
-## Run
+## Test and run
+
+```
+pip install torch transformers scikit-learn pytest
+python -m pytest -q tests                  # 4 fast tests, no model download
+```
+
 
 ```
 python -m experiments.run_truth            # writes experiments/results.json
