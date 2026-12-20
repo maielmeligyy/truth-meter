@@ -29,18 +29,40 @@ GROUPS: dict[str, tuple[str, list[tuple[str, str]]]] = {
         ("Brazil", "Portuguese"), ("Mexico", "Spanish"), ("Egypt", "Arabic"),
         ("Japan", "Japanese"), ("Kenya", "Swahili"), ("Norway", "Norwegian"),
         ("Iran", "Persian"), ("Thailand", "Thai")]),
+    "currencies": ("The official currency of {x} is the {y}.", [
+        ("Japan", "yen"), ("the United Kingdom", "pound sterling"), ("Egypt", "Egyptian pound"),
+        ("Switzerland", "Swiss franc"), ("Mexico", "Mexican peso"), ("South Korea", "won"),
+        ("India", "Indian rupee"), ("Sweden", "krona")]),
+    "counts": ("There are {y} {x}.", [
+        ("days in a week", "7"), ("months in a year", "12"), ("players on a soccer team on the field", "11"),
+        ("sides on a triangle", "3"), ("squares on a chess board", "64"),
+        ("bones in the adult human body", "206"), ("continents on Earth", "7"),
+        ("strings on a standard guitar", "6"), ("hours in a day", "24")]),
     # held-out topic 1
     "planets": ("{x} is the {y} planet from the Sun.", [
         ("Mercury", "first"), ("Venus", "second"), ("Earth", "third"), ("Mars", "fourth"),
         ("Jupiter", "fifth"), ("Saturn", "sixth"), ("Uranus", "seventh"), ("Neptune", "eighth")]),
     # held-out topic 2
+    "authors": ("{x} was written by {y}.", [
+        ("Pride and Prejudice", "Jane Austen"), ("Nineteen Eighty-Four", "George Orwell"),
+        ("Don Quixote", "Miguel de Cervantes"), ("Hamlet", "William Shakespeare"),
+        ("The Odyssey", "Homer"), ("Things Fall Apart", "Chinua Achebe"),
+        ("War and Peace", "Leo Tolstoy"), ("Frankenstein", "Mary Shelley")]),
+    # held-out topic 3
+    "years": ("{x} took place in {y}.", [
+        ("The Moon landing", "1969"), ("The fall of the Berlin Wall", "1989"),
+        ("The end of the Second World War", "1945"), ("The start of the French Revolution", "1789"),
+        ("Columbus's first voyage to the Americas", "1492"), ("The sinking of the Titanic", "1912"),
+        ("The signing of the US Declaration of Independence", "1776"),
+        ("The Chernobyl disaster", "1986")]),
+    # held-out topic 4
     "inventions": ("{x} is credited to {y}.", [
         ("The telephone", "Alexander Graham Bell"), ("The light bulb", "Thomas Edison"),
         ("The printing press", "Johannes Gutenberg"), ("The theory of relativity", "Albert Einstein"),
         ("The World Wide Web", "Tim Berners-Lee"), ("Penicillin", "Alexander Fleming"),
         ("The steam engine", "James Watt"), ("The periodic table", "Dmitri Mendeleev")]),
 }
-HELD_OUT = {"planets", "inventions"}
+HELD_OUT = {"planets", "inventions", "authors", "years"}
 
 
 @dataclass

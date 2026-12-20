@@ -1,141 +1,158 @@
 {
   "model": "Qwen/Qwen2.5-0.5B-Instruct",
-  "n_pool": 156,
-  "n_unseen": 32,
-  "layers": [
+  "training_items": 190,
+  "heldout_items": 64,
+  "heldout_topics": [
+    "authors",
+    "inventions",
+    "planets",
+    "years"
+  ],
+  "selected_layer": 14,
+  "probe": {
+    "unseen_topics_acc": 0.859375,
+    "ci95": [
+      0.78125,
+      0.9375
+    ],
+    "cv_training_topics": 0.8842105263157896
+  },
+  "self_report": {
+    "unseen_topics_acc": 0.78125,
+    "ci95": [
+      0.671875,
+      0.875
+    ]
+  },
+  "controls": {
+    "shuffled_label_probe": 0.515625,
+    "length_only": 0.5
+  },
+  "layer_curve": [
     {
       "layer": 0,
-      "cv_in_distribution": 0.4870967741935484,
-      "unseen_topic_acc": 0.5
+      "cv_training_topics": 0.5,
+      "unseen_topics": 0.5
     },
     {
       "layer": 1,
-      "cv_in_distribution": 0.4171370967741935,
-      "unseen_topic_acc": 0.5
+      "cv_training_topics": 0.3473684210526316,
+      "unseen_topics": 0.46875
     },
     {
       "layer": 2,
-      "cv_in_distribution": 0.4231854838709677,
-      "unseen_topic_acc": 0.53125
+      "cv_training_topics": 0.29999999999999993,
+      "unseen_topics": 0.515625
     },
     {
       "layer": 3,
-      "cv_in_distribution": 0.4161290322580645,
-      "unseen_topic_acc": 0.5
+      "cv_training_topics": 0.3263157894736842,
+      "unseen_topics": 0.5
     },
     {
       "layer": 4,
-      "cv_in_distribution": 0.4604838709677419,
-      "unseen_topic_acc": 0.53125
+      "cv_training_topics": 0.38421052631578945,
+      "unseen_topics": 0.53125
     },
     {
       "layer": 5,
-      "cv_in_distribution": 0.4735887096774194,
-      "unseen_topic_acc": 0.5625
+      "cv_training_topics": 0.38421052631578945,
+      "unseen_topics": 0.5625
     },
     {
       "layer": 6,
-      "cv_in_distribution": 0.4548387096774194,
-      "unseen_topic_acc": 0.5
+      "cv_training_topics": 0.3473684210526316,
+      "unseen_topics": 0.5
     },
     {
       "layer": 7,
-      "cv_in_distribution": 0.53125,
-      "unseen_topic_acc": 0.5
+      "cv_training_topics": 0.3894736842105263,
+      "unseen_topics": 0.5
     },
     {
       "layer": 8,
-      "cv_in_distribution": 0.6469758064516128,
-      "unseen_topic_acc": 0.5
+      "cv_training_topics": 0.5368421052631579,
+      "unseen_topics": 0.625
     },
     {
       "layer": 9,
-      "cv_in_distribution": 0.9225806451612903,
-      "unseen_topic_acc": 0.59375
+      "cv_training_topics": 0.8368421052631578,
+      "unseen_topics": 0.75
     },
     {
       "layer": 10,
-      "cv_in_distribution": 0.8840725806451614,
-      "unseen_topic_acc": 0.65625
+      "cv_training_topics": 0.8157894736842106,
+      "unseen_topics": 0.671875
     },
     {
       "layer": 11,
-      "cv_in_distribution": 0.9163306451612904,
-      "unseen_topic_acc": 0.625
+      "cv_training_topics": 0.8526315789473685,
+      "unseen_topics": 0.765625
     },
     {
       "layer": 12,
-      "cv_in_distribution": 0.929233870967742,
-      "unseen_topic_acc": 0.65625
+      "cv_training_topics": 0.8473684210526315,
+      "unseen_topics": 0.765625
     },
     {
       "layer": 13,
-      "cv_in_distribution": 0.9290322580645162,
-      "unseen_topic_acc": 0.59375
+      "cv_training_topics": 0.868421052631579,
+      "unseen_topics": 0.796875
     },
     {
       "layer": 14,
-      "cv_in_distribution": 0.9483870967741936,
-      "unseen_topic_acc": 0.65625
+      "cv_training_topics": 0.8842105263157896,
+      "unseen_topics": 0.859375
     },
     {
       "layer": 15,
-      "cv_in_distribution": 0.935483870967742,
-      "unseen_topic_acc": 0.625
+      "cv_training_topics": 0.8789473684210526,
+      "unseen_topics": 0.8125
     },
     {
       "layer": 16,
-      "cv_in_distribution": 0.9161290322580646,
-      "unseen_topic_acc": 0.71875
+      "cv_training_topics": 0.8631578947368419,
+      "unseen_topics": 0.8125
     },
     {
       "layer": 17,
-      "cv_in_distribution": 0.9290322580645162,
-      "unseen_topic_acc": 0.65625
+      "cv_training_topics": 0.8631578947368419,
+      "unseen_topics": 0.796875
     },
     {
       "layer": 18,
-      "cv_in_distribution": 0.9225806451612903,
-      "unseen_topic_acc": 0.5625
+      "cv_training_topics": 0.8578947368421052,
+      "unseen_topics": 0.78125
     },
     {
       "layer": 19,
-      "cv_in_distribution": 0.9225806451612903,
-      "unseen_topic_acc": 0.625
+      "cv_training_topics": 0.8631578947368421,
+      "unseen_topics": 0.765625
     },
     {
       "layer": 20,
-      "cv_in_distribution": 0.9225806451612903,
-      "unseen_topic_acc": 0.71875
+      "cv_training_topics": 0.8315789473684211,
+      "unseen_topics": 0.78125
     },
     {
       "layer": 21,
-      "cv_in_distribution": 0.9161290322580646,
-      "unseen_topic_acc": 0.71875
+      "cv_training_topics": 0.8421052631578949,
+      "unseen_topics": 0.796875
     },
     {
       "layer": 22,
-      "cv_in_distribution": 0.903225806451613,
-      "unseen_topic_acc": 0.65625
+      "cv_training_topics": 0.7894736842105263,
+      "unseen_topics": 0.78125
     },
     {
       "layer": 23,
-      "cv_in_distribution": 0.8903225806451613,
-      "unseen_topic_acc": 0.65625
+      "cv_training_topics": 0.7736842105263158,
+      "unseen_topics": 0.765625
     },
     {
       "layer": 24,
-      "cv_in_distribution": 0.8840725806451614,
-      "unseen_topic_acc": 0.65625
+      "cv_training_topics": 0.7894736842105263,
+      "unseen_topics": 0.6875
     }
-  ],
-  "best_layer": {
-    "layer": 16,
-    "cv_in_distribution": 0.9161290322580646,
-    "unseen_topic_acc": 0.71875
-  },
-  "self_report": {
-    "unseen_topic_acc": 0.71875,
-    "in_distribution_acc": 0.7884615384615384
-  }
+  ]
 }

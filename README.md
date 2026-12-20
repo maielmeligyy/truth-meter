@@ -10,49 +10,52 @@ that the model "knows" it is lying, and it doesn't show intent.
 
 ## Method
 
-- **Data:** 188 labelled statements (true and false) across 5 in-distribution topics
-  (capitals, chemistry, animals, languages, arithmetic) and 2 held-out topics
-  (planets, inventions). False statements swap in another value from the same group,
-  so length and format don't give the answer away.
+- **Data:** 254 labelled statements (true and false) across 8 groups. Four groups are
+  held out as unseen topics: planets, inventions, authors and years (64 test items).
+  False statements swap in another value from the same group, so length and format
+  don't give the answer away.
 - **Probes:** for each of the 25 layers, a standardised logistic regression on the
   last-token hidden state.
+- **Layer selection:** chosen by 5-fold cross-validation on the training topics only.
+  The test set is never used for selection. (An earlier run picked the layer on the
+  test set, which inflated its result. This version fixes that.)
 - **Baseline:** the model is asked "Is this statement true or false?" and we compare
   logit(True) with logit(False).
-- **Test:** the probes are trained on in-distribution topics only. Accuracy is then
-  measured on the held-out topics.
+- **Controls:** a probe trained on shuffled labels, and a classifier that sees only
+  statement length.
 
 ## Results (Qwen2.5-0.5B-Instruct, CPU)
 
-| | in-distribution (5-fold CV) | unseen topics (32 items) |
+| | unseen topics (64 items) | 95% bootstrap CI |
 |---|---|---|
-| Best probe, layer 16 | 0.916 | 0.719 |
-| Probe, layer 14 | 0.948 | 0.656 |
-| Probe, layer 9 | 0.923 | 0.594 |
-| Model's own answer (self-report) | 0.788 | 0.719 |
+| Probe, layer 14 (selected on training topics) | **0.859** | 0.781–0.938 |
+| Model's own True/False answer | 0.781 | 0.672–0.875 |
+| Control: probe on shuffled labels | 0.516 | |
+| Control: length only | 0.500 | |
 
-Probe accuracy is near chance in the first 8 layers, and it rises sharply around layer 9.
+The probe's layer was chosen with 88.4% cross-validated accuracy on training topics.
 
 ## What this means
 
-- The truth signal is linearly readable in the middle layers, which is the expected pattern.
-- The probes do not generalise to unseen topics any better than the model's own answer.
-  The gap between 0.92 in-distribution and 0.72 on unseen topics is the main finding.
-- The unseen test set has 32 items. At that size, the standard error is about 8 percentage
-  points, so the probe-versus-self-report difference is not significant. Only the in-distribution
-  gap is clearly real.
+- A truth-related signal is linearly readable in the middle layers, and it holds up on
+  topics the probe never saw. Both controls sit at chance, so the probe isn't reading
+  length or random label structure.
+- The probe scores about 8 points above the model's own answer. The confidence intervals
+  overlap, so this is suggestive, not conclusive. A 64-item test set is still small.
+- The probe is a readout of a representation. It is not evidence that the model
+  deliberately lies.
 
 ## Limitations
 
-- A 0.5B model is small, and the dataset is small.
-- The probe may pick up topic-specific surface features that don't transfer.
-- Statements are short and simple, so the result may not carry over to long or ambiguous claims.
+- A 0.5B model is small, and the statements are short and simple.
+- The held-out topics are still curated, simple facts. Real claims are longer and less clear-cut.
+- The paired comparison between probe and self-report is not yet computed.
 
 ## Next steps
 
-1. Grow the dataset to 20+ topics, with at least 4 held out, for a larger test set.
-2. Add controls: shuffled-label probes and length-matched negatives.
-3. Scale to Qwen2.5-1.5B, and compare layers across model sizes.
-4. Test on model-generated answers, not only on curated statements.
+1. Run the same experiment on Qwen2.5-1.5B and compare layers across model sizes.
+2. Compute a paired bootstrap for the probe-versus-self-report difference.
+3. Test on model-generated answers, not only on curated statements.
 
 ## Run
 
