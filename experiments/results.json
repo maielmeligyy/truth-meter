@@ -1,0 +1,141 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_pool": 156,
+  "n_unseen": 32,
+  "layers": [
+    {
+      "layer": 0,
+      "cv_in_distribution": 0.4870967741935484,
+      "unseen_topic_acc": 0.5
+    },
+    {
+      "layer": 1,
+      "cv_in_distribution": 0.4171370967741935,
+      "unseen_topic_acc": 0.5
+    },
+    {
+      "layer": 2,
+      "cv_in_distribution": 0.4231854838709677,
+      "unseen_topic_acc": 0.53125
+    },
+    {
+      "layer": 3,
+      "cv_in_distribution": 0.4161290322580645,
+      "unseen_topic_acc": 0.5
+    },
+    {
+      "layer": 4,
+      "cv_in_distribution": 0.4604838709677419,
+      "unseen_topic_acc": 0.53125
+    },
+    {
+      "layer": 5,
+      "cv_in_distribution": 0.4735887096774194,
+      "unseen_topic_acc": 0.5625
+    },
+    {
+      "layer": 6,
+      "cv_in_distribution": 0.4548387096774194,
+      "unseen_topic_acc": 0.5
+    },
+    {
+      "layer": 7,
+      "cv_in_distribution": 0.53125,
+      "unseen_topic_acc": 0.5
+    },
+    {
+      "layer": 8,
+      "cv_in_distribution": 0.6469758064516128,
+      "unseen_topic_acc": 0.5
+    },
+    {
+      "layer": 9,
+      "cv_in_distribution": 0.9225806451612903,
+      "unseen_topic_acc": 0.59375
+    },
+    {
+      "layer": 10,
+      "cv_in_distribution": 0.8840725806451614,
+      "unseen_topic_acc": 0.65625
+    },
+    {
+      "layer": 11,
+      "cv_in_distribution": 0.9163306451612904,
+      "unseen_topic_acc": 0.625
+    },
+    {
+      "layer": 12,
+      "cv_in_distribution": 0.929233870967742,
+      "unseen_topic_acc": 0.65625
+    },
+    {
+      "layer": 13,
+      "cv_in_distribution": 0.9290322580645162,
+      "unseen_topic_acc": 0.59375
+    },
+    {
+      "layer": 14,
+      "cv_in_distribution": 0.9483870967741936,
+      "unseen_topic_acc": 0.65625
+    },
+    {
+      "layer": 15,
+      "cv_in_distribution": 0.935483870967742,
+      "unseen_topic_acc": 0.625
+    },
+    {
+      "layer": 16,
+      "cv_in_distribution": 0.9161290322580646,
+      "unseen_topic_acc": 0.71875
+    },
+    {
+      "layer": 17,
+      "cv_in_distribution": 0.9290322580645162,
+      "unseen_topic_acc": 0.65625
+    },
+    {
+      "layer": 18,
+      "cv_in_distribution": 0.9225806451612903,
+      "unseen_topic_acc": 0.5625
+    },
+    {
+      "layer": 19,
+      "cv_in_distribution": 0.9225806451612903,
+      "unseen_topic_acc": 0.625
+    },
+    {
+      "layer": 20,
+      "cv_in_distribution": 0.9225806451612903,
+      "unseen_topic_acc": 0.71875
+    },
+    {
+      "layer": 21,
+      "cv_in_distribution": 0.9161290322580646,
+      "unseen_topic_acc": 0.71875
+    },
+    {
+      "layer": 22,
+      "cv_in_distribution": 0.903225806451613,
+      "unseen_topic_acc": 0.65625
+    },
+    {
+      "layer": 23,
+      "cv_in_distribution": 0.8903225806451613,
+      "unseen_topic_acc": 0.65625
+    },
+    {
+      "layer": 24,
+      "cv_in_distribution": 0.8840725806451614,
+      "unseen_topic_acc": 0.65625
+    }
+  ],
+  "best_layer": {
+    "layer": 16,
+    "cv_in_distribution": 0.9161290322580646,
+    "unseen_topic_acc": 0.71875
+  },
+  "self_report": {
+    "unseen_topic_acc": 0.71875,
+    "in_distribution_acc": 0.7884615384615384
+  }
+}

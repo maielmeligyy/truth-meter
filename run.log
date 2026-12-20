@@ -1,0 +1,32 @@
+in-distribution: 156 items, unseen topics: 32 items
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:48,  2.66it/s]Loading weights:  43%|████▎     | 125/290 [00:00<00:00, 332.59it/s]Loading weights:  66%|██████▌   | 191/290 [00:00<00:00, 360.25it/s]Loading weights:  85%|████████▍ | 246/290 [00:00<00:00, 384.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 346.32it/s]
+
+self-report: unseen 0.719  in-dist 0.788
+best probe layer 16: unseen 0.719  cv 0.916
+layer  0  cv 0.487  unseen 0.500
+layer  1  cv 0.417  unseen 0.500
+layer  2  cv 0.423  unseen 0.531
+layer  3  cv 0.416  unseen 0.500
+layer  4  cv 0.460  unseen 0.531
+layer  5  cv 0.474  unseen 0.562
+layer  6  cv 0.455  unseen 0.500
+layer  7  cv 0.531  unseen 0.500
+layer  8  cv 0.647  unseen 0.500
+layer  9  cv 0.923  unseen 0.594
+layer 10  cv 0.884  unseen 0.656
+layer 11  cv 0.916  unseen 0.625
+layer 12  cv 0.929  unseen 0.656
+layer 13  cv 0.929  unseen 0.594
+layer 14  cv 0.948  unseen 0.656
+layer 15  cv 0.935  unseen 0.625
+layer 16  cv 0.916  unseen 0.719
+layer 17  cv 0.929  unseen 0.656
+layer 18  cv 0.923  unseen 0.562
+layer 19  cv 0.923  unseen 0.625
+layer 20  cv 0.923  unseen 0.719
+layer 21  cv 0.916  unseen 0.719
+layer 22  cv 0.903  unseen 0.656
+layer 23  cv 0.890  unseen 0.656
+layer 24  cv 0.884  unseen 0.656
