@@ -3,7 +3,6 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from truthmeter.dataset import GROUPS, HELD_OUT, build_dataset, split
-from truthmeter.probes import cv_accuracy, fit_probe
 
 
 def test_dataset_is_balanced_and_deterministic():
@@ -27,6 +26,8 @@ def test_heldout_topics_never_in_training_pool():
 
 
 def test_probe_finds_a_planted_signal_and_shuffled_labels_are_chance():
+    from truthmeter.probes import cv_accuracy, fit_probe
+
     rng = np.random.default_rng(0)
     y = np.tile([0, 1], 200)
     X = rng.normal(size=(400, 32)); X[:, 3] += 4.0 * y        # one informative direction (best possible accuracy ~98%)

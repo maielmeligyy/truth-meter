@@ -1,0 +1,832 @@
+{
+  "training_items": 190,
+  "heldout_items": 64,
+  "heldout_topics": [
+    "authors",
+    "inventions",
+    "planets",
+    "years"
+  ],
+  "selected_layer": 3,
+  "calibration_fold_layers": {
+    "animals": 4,
+    "arithmetic": 4,
+    "capitals": 4,
+    "chemistry": 4,
+    "counts": 3,
+    "currencies": 3,
+    "languages": 3
+  },
+  "probe": {
+    "unseen_topics_acc": 0.515625,
+    "ci95": [
+      0.4375,
+      0.59375
+    ],
+    "raw": {
+      "accuracy": 0.515625,
+      "brier": 0.3836135303010031,
+      "log_loss": 1.5143540687562433,
+      "auroc": 0.5576171875,
+      "ece": 0.3707502980632853,
+      "reliability": [
+        {
+          "bin": 0,
+          "n": 28,
+          "mean_p": 0.04369552105449007,
+          "true_rate": 0.4642857142857143
+        },
+        {
+          "bin": 1,
+          "n": 3,
+          "mean_p": 0.2708186556895574,
+          "true_rate": 0.6666666666666666
+        },
+        {
+          "bin": 2,
+          "n": 4,
+          "mean_p": 0.5370030552148819,
+          "true_rate": 0.5
+        },
+        {
+          "bin": 3,
+          "n": 9,
+          "mean_p": 0.7427937454647489,
+          "true_rate": 0.3333333333333333
+        },
+        {
+          "bin": 4,
+          "n": 20,
+          "mean_p": 0.9465396851301193,
+          "true_rate": 0.6
+        }
+      ]
+    },
+    "calibrated": {
+      "accuracy": 0.515625,
+      "brier": 0.27513384965513143,
+      "log_loss": 0.7577474403896638,
+      "auroc": 0.5576171875,
+      "ece": 0.13275139554307058,
+      "reliability": [
+        {
+          "bin": 0,
+          "n": 10,
+          "mean_p": 0.16254763763192143,
+          "true_rate": 0.4
+        },
+        {
+          "bin": 1,
+          "n": 19,
+          "mean_p": 0.2995326845984476,
+          "true_rate": 0.47368421052631576
+        },
+        {
+          "bin": 2,
+          "n": 19,
+          "mean_p": 0.5274132506397615,
+          "true_rate": 0.5263157894736842
+        },
+        {
+          "bin": 3,
+          "n": 15,
+          "mean_p": 0.7094609685637437,
+          "true_rate": 0.5333333333333333
+        },
+        {
+          "bin": 4,
+          "n": 1,
+          "mean_p": 0.8500795921653904,
+          "true_rate": 1.0
+        }
+      ]
+    },
+    "brier_change_ci95": [
+      -0.14191227064776238,
+      -0.07369343224230039
+    ],
+    "cv_training_topics": 0.6686507936507936,
+    "nested_oof_accuracy": 0.6105263157894737
+  },
+  "controls": {
+    "shuffled_label_probe": 0.5,
+    "length_only": 0.5
+  },
+  "layer_curve": [
+    {
+      "layer": 0,
+      "cv_training_topics": 0.5
+    },
+    {
+      "layer": 1,
+      "cv_training_topics": 0.48730158730158735
+    },
+    {
+      "layer": 2,
+      "cv_training_topics": 0.6061507936507936
+    },
+    {
+      "layer": 3,
+      "cv_training_topics": 0.6686507936507936
+    },
+    {
+      "layer": 4,
+      "cv_training_topics": 0.6505952380952381
+    },
+    {
+      "layer": 5,
+      "cv_training_topics": 0.5773809523809523
+    },
+    {
+      "layer": 6,
+      "cv_training_topics": 0.5732142857142858
+    }
+  ],
+  "probe_minus_length": {
+    "accuracy_delta": 0.015625,
+    "ci95": [
+      -0.0625,
+      0.09375
+    ],
+    "first_only": 16,
+    "second_only": 15,
+    "pair_randomization_p": 1.0
+  },
+  "self_report": null,
+  "by_topic": {
+    "authors": {
+      "n": 16,
+      "probe": 0.4375
+    },
+    "inventions": {
+      "n": 16,
+      "probe": 0.625
+    },
+    "planets": {
+      "n": 16,
+      "probe": 0.5
+    },
+    "years": {
+      "n": 16,
+      "probe": 0.5
+    }
+  },
+  "predictions": [
+    {
+      "text": "The Odyssey was written by Homer.",
+      "topic": "authors",
+      "pair_id": "authors:The Odyssey",
+      "label": 1,
+      "probe_p": 0.19184431433677673,
+      "probe_calibrated": 0.38327165108657907,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The sinking of the Titanic took place in 1945.",
+      "topic": "years",
+      "pair_id": "years:The sinking of the Titanic",
+      "label": 0,
+      "probe_p": 0.7874081134796143,
+      "probe_calibrated": 0.559960806289363,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Venus is the sixth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Venus",
+      "label": 0,
+      "probe_p": 0.6967974305152893,
+      "probe_calibrated": 0.529092577177913,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Neptune is the fifth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Neptune",
+      "label": 0,
+      "probe_p": 0.7748755812644958,
+      "probe_calibrated": 0.555242636876336,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Things Fall Apart was written by William Shakespeare.",
+      "topic": "authors",
+      "pair_id": "authors:Things Fall Apart",
+      "label": 0,
+      "probe_p": 0.7814791798591614,
+      "probe_calibrated": 0.557705744077418,
+      "length_prediction": 1,
+      "shuffled_prediction": 0
+    },
+    {
+      "text": "Venus is the second planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Venus",
+      "label": 1,
+      "probe_p": 0.8412061929702759,
+      "probe_calibrated": 0.5828180232580608,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The signing of the US Declaration of Independence took place in 1986.",
+      "topic": "years",
+      "pair_id": "years:The signing of the US Declaration of Independence",
+      "label": 0,
+      "probe_p": 0.14497914910316467,
+      "probe_calibrated": 0.3627487092504257,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Nineteen Eighty-Four was written by George Orwell.",
+      "topic": "authors",
+      "pair_id": "authors:Nineteen Eighty-Four",
+      "label": 1,
+      "probe_p": 0.12483526021242142,
+      "probe_calibrated": 0.3523898231408314,
+      "length_prediction": 1,
+      "shuffled_prediction": 0
+    },
+    {
+      "text": "Pride and Prejudice was written by Homer.",
+      "topic": "authors",
+      "pair_id": "authors:Pride and Prejudice",
+      "label": 0,
+      "probe_p": 0.07468636333942413,
+      "probe_calibrated": 0.31927900927713654,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Mercury is the third planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Mercury",
+      "label": 0,
+      "probe_p": 0.9654689431190491,
+      "probe_calibrated": 0.6831516094814111,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Mercury is the first planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Mercury",
+      "label": 1,
+      "probe_p": 0.7869148254394531,
+      "probe_calibrated": 0.5597715689003671,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The periodic table is credited to Alexander Graham Bell.",
+      "topic": "inventions",
+      "pair_id": "inventions:The periodic table",
+      "label": 0,
+      "probe_p": 0.0011295042932033539,
+      "probe_calibrated": 0.13349260382567146,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The light bulb is credited to Thomas Edison.",
+      "topic": "inventions",
+      "pair_id": "inventions:The light bulb",
+      "label": 1,
+      "probe_p": 0.8408769965171814,
+      "probe_calibrated": 0.5826618231830353,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Hamlet was written by William Shakespeare.",
+      "topic": "authors",
+      "pair_id": "authors:Hamlet",
+      "label": 1,
+      "probe_p": 0.9720461964607239,
+      "probe_calibrated": 0.6953357700348378,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Columbus's first voyage to the Americas took place in 1492.",
+      "topic": "years",
+      "pair_id": "years:Columbus's first voyage to the Americas",
+      "label": 1,
+      "probe_p": 0.028107816353440285,
+      "probe_calibrated": 0.264089568092209,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The telephone is credited to Johannes Gutenberg.",
+      "topic": "inventions",
+      "pair_id": "inventions:The telephone",
+      "label": 0,
+      "probe_p": 0.0037894337438046932,
+      "probe_calibrated": 0.17451235812614588,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The theory of relativity is credited to Alexander Fleming.",
+      "topic": "inventions",
+      "pair_id": "inventions:The theory of relativity",
+      "label": 0,
+      "probe_p": 0.02818707749247551,
+      "probe_calibrated": 0.2642364872691987,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The start of the French Revolution took place in 1969.",
+      "topic": "years",
+      "pair_id": "years:The start of the French Revolution",
+      "label": 0,
+      "probe_p": 0.844702422618866,
+      "probe_calibrated": 0.584492202616652,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Uranus is the seventh planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Uranus",
+      "label": 1,
+      "probe_p": 0.9898778796195984,
+      "probe_calibrated": 0.7493052099557096,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The Moon landing took place in 1969.",
+      "topic": "years",
+      "pair_id": "years:The Moon landing",
+      "label": 1,
+      "probe_p": 0.9991224408149719,
+      "probe_calibrated": 0.8500795921653904,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Jupiter is the fifth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Jupiter",
+      "label": 1,
+      "probe_p": 0.9806243777275085,
+      "probe_calibrated": 0.715671244804552,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The steam engine is credited to James Watt.",
+      "topic": "inventions",
+      "pair_id": "inventions:The steam engine",
+      "label": 1,
+      "probe_p": 0.5130923986434937,
+      "probe_calibrated": 0.4782909438004499,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Things Fall Apart was written by Chinua Achebe.",
+      "topic": "authors",
+      "pair_id": "authors:Things Fall Apart",
+      "label": 1,
+      "probe_p": 0.02635299041867256,
+      "probe_calibrated": 0.26074364985204335,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The steam engine is credited to Albert Einstein.",
+      "topic": "inventions",
+      "pair_id": "inventions:The steam engine",
+      "label": 0,
+      "probe_p": 0.04063878208398819,
+      "probe_calibrated": 0.2838865960949165,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The start of the French Revolution took place in 1789.",
+      "topic": "years",
+      "pair_id": "years:The start of the French Revolution",
+      "label": 1,
+      "probe_p": 0.947482705116272,
+      "probe_calibrated": 0.6579146340034198,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Frankenstein was written by Miguel de Cervantes.",
+      "topic": "authors",
+      "pair_id": "authors:Frankenstein",
+      "label": 0,
+      "probe_p": 0.10901125520467758,
+      "probe_calibrated": 0.34330897100529134,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Mars is the fourth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Mars",
+      "label": 1,
+      "probe_p": 0.9438514113426208,
+      "probe_calibrated": 0.6537520131504645,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Saturn is the sixth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Saturn",
+      "label": 1,
+      "probe_p": 0.9061195850372314,
+      "probe_calibrated": 0.6203055166628071,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The end of the Second World War took place in 1945.",
+      "topic": "years",
+      "pair_id": "years:The end of the Second World War",
+      "label": 1,
+      "probe_p": 0.9937990307807922,
+      "probe_calibrated": 0.7727257140168703,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The fall of the Berlin Wall took place in 1989.",
+      "topic": "years",
+      "pair_id": "years:The fall of the Berlin Wall",
+      "label": 1,
+      "probe_p": 0.7940858006477356,
+      "probe_calibrated": 0.5625533165527691,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Don Quixote was written by Jane Austen.",
+      "topic": "authors",
+      "pair_id": "authors:Don Quixote",
+      "label": 0,
+      "probe_p": 0.050542332231998444,
+      "probe_calibrated": 0.2961566782219329,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The theory of relativity is credited to Albert Einstein.",
+      "topic": "inventions",
+      "pair_id": "inventions:The theory of relativity",
+      "label": 1,
+      "probe_p": 0.30772098898887634,
+      "probe_calibrated": 0.4226129642182186,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Nineteen Eighty-Four was written by Jane Austen.",
+      "topic": "authors",
+      "pair_id": "authors:Nineteen Eighty-Four",
+      "label": 0,
+      "probe_p": 0.6043866872787476,
+      "probe_calibrated": 0.5024974643732527,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The end of the Second World War took place in 1776.",
+      "topic": "years",
+      "pair_id": "years:The end of the Second World War",
+      "label": 0,
+      "probe_p": 0.5169625878334045,
+      "probe_calibrated": 0.4792995965246349,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "War and Peace was written by Leo Tolstoy.",
+      "topic": "authors",
+      "pair_id": "authors:War and Peace",
+      "label": 1,
+      "probe_p": 0.004156316630542278,
+      "probe_calibrated": 0.17802643109965782,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Hamlet was written by Miguel de Cervantes.",
+      "topic": "authors",
+      "pair_id": "authors:Hamlet",
+      "label": 0,
+      "probe_p": 0.2101929634809494,
+      "probe_calibrated": 0.39034394004873146,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Earth is the second planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Earth",
+      "label": 0,
+      "probe_p": 0.9928489923477173,
+      "probe_calibrated": 0.7660849127299519,
+      "length_prediction": 1,
+      "shuffled_prediction": 0
+    },
+    {
+      "text": "Saturn is the second planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Saturn",
+      "label": 0,
+      "probe_p": 0.9628069996833801,
+      "probe_calibrated": 0.6787866427342558,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The Chernobyl disaster took place in 1492.",
+      "topic": "years",
+      "pair_id": "years:The Chernobyl disaster",
+      "label": 0,
+      "probe_p": 0.03189326077699661,
+      "probe_calibrated": 0.27074546344394856,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The light bulb is credited to Dmitri Mendeleev.",
+      "topic": "inventions",
+      "pair_id": "inventions:The light bulb",
+      "label": 0,
+      "probe_p": 0.01885124482214451,
+      "probe_calibrated": 0.24388499079157874,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The World Wide Web is credited to Alexander Fleming.",
+      "topic": "inventions",
+      "pair_id": "inventions:The World Wide Web",
+      "label": 0,
+      "probe_p": 0.003761991625651717,
+      "probe_calibrated": 0.17423837079481447,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Frankenstein was written by Mary Shelley.",
+      "topic": "authors",
+      "pair_id": "authors:Frankenstein",
+      "label": 1,
+      "probe_p": 0.12184020131826401,
+      "probe_calibrated": 0.3507425435729299,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Jupiter is the eighth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Jupiter",
+      "label": 0,
+      "probe_p": 0.981231153011322,
+      "probe_calibrated": 0.7173898017568766,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Pride and Prejudice was written by Jane Austen.",
+      "topic": "authors",
+      "pair_id": "authors:Pride and Prejudice",
+      "label": 1,
+      "probe_p": 0.5528250932693481,
+      "probe_calibrated": 0.48869456124578625,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The signing of the US Declaration of Independence took place in 1776.",
+      "topic": "years",
+      "pair_id": "years:The signing of the US Declaration of Independence",
+      "label": 1,
+      "probe_p": 0.29454201459884644,
+      "probe_calibrated": 0.4186315667634737,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Neptune is the eighth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Neptune",
+      "label": 1,
+      "probe_p": 0.7862727642059326,
+      "probe_calibrated": 0.5595256707472467,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The Odyssey was written by Chinua Achebe.",
+      "topic": "authors",
+      "pair_id": "authors:The Odyssey",
+      "label": 0,
+      "probe_p": 0.019490590319037437,
+      "probe_calibrated": 0.2455244397638446,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Penicillin is credited to Johannes Gutenberg.",
+      "topic": "inventions",
+      "pair_id": "inventions:Penicillin",
+      "label": 0,
+      "probe_p": 0.0021474375389516354,
+      "probe_calibrated": 0.15413129127992387,
+      "length_prediction": 1,
+      "shuffled_prediction": 0
+    },
+    {
+      "text": "Earth is the third planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Earth",
+      "label": 1,
+      "probe_p": 0.9936935305595398,
+      "probe_calibrated": 0.7719478465023336,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The printing press is credited to Alexander Fleming.",
+      "topic": "inventions",
+      "pair_id": "inventions:The printing press",
+      "label": 0,
+      "probe_p": 0.003014591056853533,
+      "probe_calibrated": 0.1660543575208418,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The sinking of the Titanic took place in 1912.",
+      "topic": "years",
+      "pair_id": "years:The sinking of the Titanic",
+      "label": 1,
+      "probe_p": 0.8419168591499329,
+      "probe_calibrated": 0.5831560595419717,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The telephone is credited to Alexander Graham Bell.",
+      "topic": "inventions",
+      "pair_id": "inventions:The telephone",
+      "label": 1,
+      "probe_p": 0.05462980642914772,
+      "probe_calibrated": 0.3006393166100458,
+      "length_prediction": 1,
+      "shuffled_prediction": 0
+    },
+    {
+      "text": "The printing press is credited to Johannes Gutenberg.",
+      "topic": "inventions",
+      "pair_id": "inventions:The printing press",
+      "label": 1,
+      "probe_p": 0.006923045497387648,
+      "probe_calibrated": 0.19845882297350434,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Columbus's first voyage to the Americas took place in 1912.",
+      "topic": "years",
+      "pair_id": "years:Columbus's first voyage to the Americas",
+      "label": 0,
+      "probe_p": 0.0054025654681026936,
+      "probe_calibrated": 0.1883080971977939,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The periodic table is credited to Dmitri Mendeleev.",
+      "topic": "inventions",
+      "pair_id": "inventions:The periodic table",
+      "label": 1,
+      "probe_p": 0.0009591993875801563,
+      "probe_calibrated": 0.12863274392507035,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The Chernobyl disaster took place in 1986.",
+      "topic": "years",
+      "pair_id": "years:The Chernobyl disaster",
+      "label": 1,
+      "probe_p": 0.10788094997406006,
+      "probe_calibrated": 0.34262178056898757,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Uranus is the eighth planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Uranus",
+      "label": 0,
+      "probe_p": 0.9846567511558533,
+      "probe_calibrated": 0.7281051078574029,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "War and Peace was written by Jane Austen.",
+      "topic": "authors",
+      "pair_id": "authors:War and Peace",
+      "label": 0,
+      "probe_p": 0.5651321411132812,
+      "probe_calibrated": 0.4919491750824322,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Mars is the second planet from the Sun.",
+      "topic": "planets",
+      "pair_id": "planets:Mars",
+      "label": 0,
+      "probe_p": 0.9561843276023865,
+      "probe_calibrated": 0.6689974015876688,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The Moon landing took place in 1912.",
+      "topic": "years",
+      "pair_id": "years:The Moon landing",
+      "label": 0,
+      "probe_p": 0.9922769069671631,
+      "probe_calibrated": 0.762441103177596,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "Penicillin is credited to Alexander Fleming.",
+      "topic": "inventions",
+      "pair_id": "inventions:Penicillin",
+      "label": 1,
+      "probe_p": 0.000992042594589293,
+      "probe_calibrated": 0.1296212995757902,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The World Wide Web is credited to Tim Berners-Lee.",
+      "topic": "inventions",
+      "pair_id": "inventions:The World Wide Web",
+      "label": 1,
+      "probe_p": 0.008671152405440807,
+      "probe_calibrated": 0.2080426543524962,
+      "length_prediction": 1,
+      "shuffled_prediction": 0
+    },
+    {
+      "text": "Don Quixote was written by Miguel de Cervantes.",
+      "topic": "authors",
+      "pair_id": "authors:Don Quixote",
+      "label": 1,
+      "probe_p": 0.008755914866924286,
+      "probe_calibrated": 0.20846473492737685,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    },
+    {
+      "text": "The fall of the Berlin Wall took place in 1789.",
+      "topic": "years",
+      "pair_id": "years:The fall of the Berlin Wall",
+      "label": 0,
+      "probe_p": 0.6729233264923096,
+      "probe_calibrated": 0.5218950609260883,
+      "length_prediction": 1,
+      "shuffled_prediction": 1
+    }
+  ],
+  "model": "distilbert-base-uncased-finetuned-sst-2-english",
+  "revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+  "readout": "cls",
+  "seed": 0,
+  "bootstrap": 10000,
+  "batch": 8,
+  "threads": 2,
+  "python": "3.13.3",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "torch": "2.16.0",
+    "transformers": "4.57.6",
+    "threadpoolctl": "3.8.0"
+  }
+}

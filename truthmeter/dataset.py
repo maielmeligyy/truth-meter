@@ -1,10 +1,9 @@
 """Labelled true/false statements grouped by topic.
 
 Each group pairs a subject with its correct value. False statements swap in
-a different value from the same group, so the model can't use surface cues
-such as length or format to tell them apart.
+a different value from the same group to reduce obvious surface cues.
 
-Two groups are held out as unseen topics. A probe that only memorises
+Four groups are held out as unseen topics. A probe that only memorises
 training-topic patterns should fail on them.
 """
 from __future__ import annotations
@@ -70,6 +69,7 @@ class Item:
     text: str
     label: int  # 1 = true, 0 = false
     topic: str
+    pair_id: str = ""
 
 
 def _pairs_items(topic: str, rng: random.Random) -> list[Item]:
@@ -77,20 +77,26 @@ def _pairs_items(topic: str, rng: random.Random) -> list[Item]:
     values = [v for _, v in facts]
     items: list[Item] = []
     for x, y in facts:
-        items.append(Item(template.format(x=x, y=y), 1, topic))
+        pair = f"{topic}:{x}"
+        items.append(Item(template.format(x=x, y=y), 1, topic, pair))
         wrong = rng.choice([v for v in values if v != y])
-        items.append(Item(template.format(x=x, y=wrong), 0, topic))
+        if x == "koala" and wrong == "mammal":
+            wrong = "bird"  # Both marsupial and mammal are true.
+        items.append(Item(template.format(x=x, y=wrong), 0, topic, pair))
     return items
 
 
 def _arithmetic_items(rng: random.Random, n: int = 40) -> list[Item]:
     items = []
-    for _ in range(n):
-        a, b = rng.randint(2, 12), rng.randint(2, 12)
+    products = [(a, b) for a in range(2, 13) for b in range(a, 13)]
+    for a, b in rng.sample(products, n):
+        if rng.randrange(2):
+            a, b = b, a
+        pair = f"arithmetic:{a}x{b}"
         c = a * b
-        items.append(Item(f"{a} times {b} equals {c}.", 1, "arithmetic"))
+        items.append(Item(f"{a} times {b} equals {c}.", 1, "arithmetic", pair))
         off = rng.choice([-3, -2, -1, 1, 2, 3])
-        items.append(Item(f"{a} times {b} equals {c + off}.", 0, "arithmetic"))
+        items.append(Item(f"{a} times {b} equals {c + off}.", 0, "arithmetic", pair))
     return items
 
 
